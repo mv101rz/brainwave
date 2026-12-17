@@ -1,0 +1,15 @@
+[Unit]
+Description=BRAINWAVE ball sorter (Raspberry Pi side, restart_configure)
+# Starts on every boot without waiting for Wi-Fi or a desktop; never gives up restarting.
+StartLimitIntervalSec=0
+
+[Service]
+User=mv101rz
+WorkingDirectory=/home/mv101rz/restart_configure/pi
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/mv101rz/restart_configure/pi/ball_sorter.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
